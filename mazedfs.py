@@ -1,40 +1,27 @@
-maze = [
-    [0, 0, 0, 0, 0],
-    [0, 1, 1, 1, 0],
-    [0, 0, 0, 1, 0],
-    [1, 1, 0, 1, 0],
-    [0, 0, 0, 0, 0]
-]
-sr = 0
-sc = 0
-gr = 4
-gc = 4
-n = len(maze)
-m = len(maze[0])
-stack = [[sr, sc, 0]]
-maze[sr][sc] = 1
-ans = -1
-while len(stack) > 0:
-    cur = stack.pop()
-    r = cur[0]
-    c = cur[1]
-    d = cur[2]
-    if r == gr and c == gc:
-        ans = d
-        break
-    if r - 1 >= 0 and maze[r - 1][c] == 0:
-        maze[r - 1][c] = 1
-        stack.append([r - 1, c, d + 1])
-    if r + 1 < n and maze[r + 1][c] == 0:
-        maze[r + 1][c] = 1
-        stack.append([r + 1, c, d + 1])
-    if c - 1 >= 0 and maze[r][c - 1] == 0:
-        maze[r][c - 1] = 1
-        stack.append([r, c - 1, d + 1])
-    if c + 1 < m and maze[r][c + 1] == 0:
-        maze[r][c + 1] = 1
-        stack.append([r, c + 1, d + 1])
-if ans != -1:
-    print("Path found. Steps:", ans)
-else:
-    print("No path found")
+def dfs_reward(graph, reward, start):
+    stack = [start]
+    visited = set()
+    total = 0
+    while stack:
+        node = stack.pop()
+        if node not in visited:
+            visited.add(node)
+            total = total + reward[node]
+            print("Visited:", node, " Reward:", reward[node], " Total:", total)
+            for n in reversed(graph[node]):
+                if n not in visited:
+                    stack.append(n)
+    return total
+graph = {
+    "A": ["B", "C"],
+    "B": ["D"],
+    "C": [],
+    "D": []
+}
+reward = {
+    "A": 0,
+    "B": 5,
+    "C": 3,
+    "D": 10
+}
+print("Total reward collected:", dfs_reward(graph, reward, "A"))
